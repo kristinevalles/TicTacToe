@@ -1,0 +1,242 @@
+:root {
+    --paper: #f6f1e6;
+    --paper-line: #d8cdb4;
+    --ink: #2b2a28;
+    --ink-soft: #5b584f;
+    --x-color: #2e5c4a;
+    --o-color: #9a3b2b;
+    --accent: #c98a3c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background: var(--paper);
+    background-image: repeating-linear-gradient(var(--paper-line) 0 1px, transparent 1px 32px);
+    color: var(--ink);
+    font-family: 'Courier New', ui-monospace, monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+.sheet {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+h1 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-style: italic;
+    /* font-weight: 600; */
+    font-weight: 400;
+    font-size: 2rem;
+    letter-spacing: 0.02em;
+    margin: 0 0 4px;
+    color: var(--ink);
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 3px;
+    margin: 10px auto 0;
+    background: var(--accent);
+    border-radius: 2px;
+    transform: rotate(-1deg);
+}
+
+.status {
+    margin: 18px 0 20px;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    min-height: 1.4em;
+    letter-spacing: 0.03em;
+}
+
+.status.win {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.board-wrap {
+    position: relative;
+    display: inline-block;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 96px);
+    grid-template-rows: repeat(3, 96px);
+    position: relative;
+}
+
+.board::before, .board::after,
+.board .vline1, .board .vline2 {
+    content: "";
+    position: absolute;
+    background: var(--ink);
+    opacity: 0.75;
+}
+
+/* Horizontal rules */
+.board::before {
+    top: 96px;
+    left: 4px;
+    right: 4px;
+    height: 3px;
+    border-radius: 3px;
+    transform: rotate(0.4deg);
+}
+
+.board::after {
+    top: 192px;
+    left: 2px;
+    right: 6px;
+    height: 3px;
+    border-radius: 3px;
+    transform: rotate(-0.3deg);
+}
+
+.vline1, .vline2 {
+    top: 4px;
+    bottom: 4px;
+    width: 3px;
+    border-radius: 3px;
+}
+
+.vline1 {
+    left: 96px;
+    transform: rotate(-0.5deg);
+}
+
+.vline2 {
+    left: 192px;
+    transform: rotate(0.4deg);
+}
+
+.cell {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.cell:focus-visible {
+    outline: 2px dashed var(--accent);
+    outline-offset: -6px;
+}
+
+.cell svg {
+    width: 56px;
+    height: 56px;
+    overflow: visible;
+}
+
+.cell path {
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 140;
+    stroke-dashoffset: 140;
+    animation: draw 0.28s ease forwards;
+}
+
+.cell.x path {
+    stroke: var(--x-color);
+}
+
+.cell.o path {
+    stroke: var(--o-color);
+}
+
+@keyframes draw {
+    to { stroke-dashoffset: 0 }
+}
+
+.winline {
+    position: absolute;
+    background: var(--accent);
+    border-radius: 4px;
+    height: 6px;
+    transform-origin: left center;
+    width: 0;
+    top: 0;
+    left: 0;
+    animation: strike 0.35s ease forwards;
+    animation-delay: 0.1s;
+    pointer-events: none;
+}
+
+@keyframes strike {
+    to { width: var(--len); }
+}
+
+.controls {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.controls .buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.score {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+}
+
+.score b { color: var(--ink); }
+
+button.reset {
+    font-family: inherit;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    background: var(--paper);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    padding: 7px 16px;
+    cursor: pointer;
+    transform: rotate(-0.5deg);
+    transition: background 0.15s, color 0.15s;
+}
+
+button.reset:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+button.reset.secondary {
+    border-color: var(--ink-soft);
+    color: var(--ink-soft);
+    transform: rotate(0.5deg);
+}
+
+button.reset.secondary:hover {
+    background: var(--ink-soft);
+    color: var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cell path, .winline { animation: none !important; stroke-dashoffset: 0; width: var(--len, 0); }
+  }
