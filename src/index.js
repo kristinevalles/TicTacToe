@@ -49,20 +49,40 @@
     return null;
   }
  
+  // function drawWinLine(line) {
+  //   const [a,,c] = line;
+  //   const [x1,y1] = CENTERS[a];
+  //   const [x2,y2] = CENTERS[c];
+  //   const dx = x2 - x1, dy = y2 - y1;
+  //   const len = Math.sqrt(dx*dx + dy*dy) + 30;
+  //   const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+ 
+  //   const el = document.createElement('div');
+  //   el.className = 'winline';
+  //   el.style.setProperty('--len', len + 'px');
+  //   el.style.left = (x1 - 15) + 'px';
+  //   el.style.top = (y1 - 3) + 'px';
+  //   el.style.transform = `rotate(${angle}deg)`;
+  //   boardEl.appendChild(el);
+  // }
+
   function drawWinLine(line) {
     const [a,,c] = line;
     const [x1,y1] = CENTERS[a];
     const [x2,y2] = CENTERS[c];
     const dx = x2 - x1, dy = y2 - y1;
+    const angleRad = Math.atan2(dy, dx);
     const len = Math.sqrt(dx*dx + dy*dy) + 30;
-    const angle = Math.atan2(dy, dx) * 180 / Math.PI;
- 
+
+    const startX = x1 - 15 * Math.cos(angleRad);
+    const startY = y1 - 15 * Math.sin(angleRad);
+
     const el = document.createElement('div');
     el.className = 'winline';
     el.style.setProperty('--len', len + 'px');
-    el.style.left = (x1 - 15) + 'px';
-    el.style.top = (y1 - 3) + 'px';
-    el.style.transform = `rotate(${angle}deg)`;
+    el.style.left = startX + 'px';
+    el.style.top = (startY - 3) + 'px';
+    el.style.transform = `rotate(${angleRad * 180 / Math.PI}deg)`;
     boardEl.appendChild(el);
   }
  
